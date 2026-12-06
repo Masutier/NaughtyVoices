@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="img/logo/logoNaughtyVoices2.png">
+    <title>Naughty Voices - Home</title>
+
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="custom-body">
+    <div th:replace="~{utils/utils-navbar :: navbar}"></div>
+
+    <div th:if="${mensajeExito}" class="alert alert-info" th:text="${mensajeExito}"></div>
+    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+
+    <section id="logos">
+        <div class="col-7 mx-auto round-borde backcol mt-5 p-5">
+
+            <div class="row">
+                <div class="col-6 mx-auto">
+                    <img class="imglogo mx-auto logo-round-borde" src="img/logo/naughty voices logo 3.png" alt="naughtu_logo">
+                </div>
+
+                <div class="col-6 mx-auto">
+                    <div mx-auto mt-3 mb-3>
+                        <h2 class="mt-4 c">Welcome to</h2>
+                    </div>
+                    <div mx-auto mt-3 mb-3>
+                        <h1 class="c">Naughty Voices</h1>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <section id="clases">
+        <div class="col-10 mx-auto round-borde backcol mt-5 p-5">
+
+            <div class="row">
+                <div class="col-5 mx-auto p-5">
+                    <h1>Tus Clases Donde Quieras</h1>
+
+                    <h3>Clases virtuales o presenciales.</h3>
+
+                    <p>Nuestros profesores te díctan clase en el lugar de tu preferencia.
+                        en zonas rurales o en la ciudad
+                    </p>
+                    <p>Nuestros profesores te díctan clase en el lugar de tu preferencia.
+                        en zonas rurales o en la ciudad
+                    </p>
+                    <p>Nuestros profesores te díctan clase en el lugar de tu preferencia.
+                        en zonas rurales o en la ciudad
+                    </p>
+                </div>
+
+                <div class="col-7 mx-auto">
+                    <img class="imglogo mx-auto imgprof" src="img/ParqueProfesor.png">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="teachers">
+        <div class="col-10 mx-auto round-borde backcol mt-5 p-5">
+
+            <div class="row">
+                <div class="col-7 mx-auto">
+                    <img class="imglogo mx-auto imgprof" src="img/discussing.png">
+                </div>
+
+                <div class="col-5 mx-auto p-5">
+                    <h1>Todos los profesores son extranjeros</h1>
+
+                    <h3>Diferentes Paises y diferentes lenguajes.</h3>
+
+                    <p>Todos nuestros profesores son nativos de países angloparlantes como: Estados Unidos, Inglaterra, Canadá, Jamaica Australia, Irlanda, entre otros.</p>
+                    <p>Certificados para enseñar inglés con experiencia. Al finalizar cada uno de los niveles recibirás un certificado.</p>
+                    <p>Todos nuestros profesores de inglés cuentan con amplia experiencia internacional en la enseñanza del idioma ingles.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="ia">
+        <div class="col-10 mx-auto round-borde backcol mt-5 p-5">
+            <div class="container text-center">
+                <div class="row g-2">
+
+                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
+                        <div class="row">
+                            <div class="col-2 v">
+                                <h1>1</h1>
+                            </div>
+                            <div class="col-9 v">
+                                <h3>Conversación con la IA</h3>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
+                        <div class="row">
+                            <div class="col-2 v">
+                                <h1>2</h1>
+                            </div>
+                            <div class="col-9 v">
+                                <h3>Clase personalizadas</h3p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
+                        <div class="row">
+                            <div class="col-2 v">
+                                <h1>3</h1>
+                            </div>
+                            <div class="col-9 v">
+                                <h3>Clase a empresas</h3>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
+                        <div class="row">
+                            <div class="col-2 v">
+                                <h1>4</h1>
+                            </div>
+                            <div class="col-9 v">
+                                <h3>Eventos multiculturales</h3>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
+                        <div class="row">
+                            <div class="col-2 v">
+                                <h1>5</h1>
+                            </div>
+                            <div class="col-9 v">
+                                <h3>Pronunciación y acento</h3>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
+                        <div class="row">
+                            <div class="col-2 v">
+                                <h1>6</h1>
+                            </div>
+                            <div class="col-9 v">
+                                <h3>Traducción de documentos</h3>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{utils/utils-footer :: footer}"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>

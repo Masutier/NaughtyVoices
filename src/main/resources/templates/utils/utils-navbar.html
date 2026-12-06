@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+   <head>
+        <meta charset="utf-8">
+   </head> 
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg bg-body-tertiary mb-3" data-bs-theme="dark">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" th:href="@{/}">
+            NAUGHTY VOICES
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarText">
+
+            <!-- VISITORS -->
+            <ul th:if="${loggedInUser == null}"
+                class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/register}">Register</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/login}">Login</a>
+                </li>
+
+            </ul>
+
+            <!-- ADMIN -->
+            <ul th:if="${isAdmin}" class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/allUsers}">All Users</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/events}">All Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/createEvent}">Create Event</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/createQuestion}">Create Question</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/listingQuestions}">List Questions</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/confaichat}">Config Chat</a>
+                </li>
+
+            </ul>
+
+            <!-- TEACHERS -->
+            <ul th:if="${isTeacher}" class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/confaichat}">Config Chat</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/createEvent}">Create Event</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/events}">All Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/formulario}">Placement Test</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/loadDocs}">Load Docs</a>
+                </li>
+
+            </ul>
+
+            <!-- STUDENTS -->
+            <ul th:if="${isStudent}" class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/confaichat}">Config Chat</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/events}">All Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/formulario}">Placement Test</a>
+                </li>
+            </ul>
+
+            <!-- AUTHENTICATED USER -->
+            <ul th:if="${loggedInUser != null}" class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <span class="navbar-text" th:text="${loggedInUser.name}"></span>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/logout}">Logout</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

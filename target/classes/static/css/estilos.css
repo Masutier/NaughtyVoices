@@ -1,0 +1,228 @@
+body {
+    font-family: Arial;
+    margin: 20px;
+    background-color: #101728;
+    color: aliceblue;
+}
+
+a {
+    text-decoration: none;
+}
+
+.c {
+    text-align: center !important;
+}
+
+.v {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.center {
+    align-items: center;
+}
+
+nav {
+    background: #333;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.borde {
+    border: solid 1px black !important;
+}
+
+.corner-borde {
+    border-radius: 25px;
+}
+
+.round-borde {
+    border-radius: 50px;
+}
+
+.logo-round-borde {
+    border-radius: 50%;
+}
+
+input, select {
+    padding: 8px;
+    margin: 5px;
+    width: 200px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+
+}
+
+table, th, td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid black;
+}
+
+.btn-color {
+    color: aliceblue;
+}
+
+.ai-color{
+    color: #11e6ea;
+}
+
+.w {
+    width: 18rem;
+}
+
+.imglogo {
+    display: block;
+    margin: auto;
+    width: 30%
+}
+
+.imglogpage {
+    display: block;
+    margin: auto;
+    width: 20%
+}
+
+.imgprof {
+    display: block;
+    margin: auto;
+    width: 80%
+}
+
+.imgreg {
+    display: block;
+    margin: auto;
+    width: 60%
+}
+
+.backcol {
+    background-color: #1c2737;
+}
+
+.spacecard {
+    margin-left: 4rem;
+}
+
+.cardbackcol {
+    background-color: #213450;
+}
+
+.backbutt {
+    background-color: #083272;
+}
+.custom-body {
+    background-color: #0b0f19 !important;
+    color: #e2e8f0;
+}
+
+.custom-card {
+    background-color: #111827 !important;
+    border: 1px solid rgba(13, 202, 240, 0.3) !important;
+    box-shadow: 0 0 25px rgba(13, 202, 240, 0.08) !important;
+}
+
+.custom-input {
+    background-color: #1a2234 !important;
+    border: 1px solid #27354f !important;
+    color: #ffffff !important;
+}
+
+.custom-input:focus {
+    background-color: #1a2234 !important;
+    border-color: #0dcaf0 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 10px rgba(13, 202, 240, 0.4);
+}
+.custom-btn {
+    background-color: rgba(13, 202, 240, 0.15) !important;
+    border: 1px solid #0dcaf0 !important;
+    transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+    background-color: #0dcaf0 !important;
+    color: #0b0f19 !important;
+    box-shadow: 0 0 15px rgba(13, 202, 240, 0.6);
+}
+
+.custom-body {
+    background-color: #0b0f19 !important;
+    color: #e2e8f0;
+}
+
+.custom-card {
+    background-color: #111827 !important;
+    border: 1px solid rgba(13, 202, 240, 0.3) !important;
+    box-shadow: 0 0 25px rgba(13, 202, 240, 0.08) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-card:hover {
+    box-shadow: 0 0 35px rgba(13, 202, 240, 0.15) !important;
+}
+
+.custom-input {
+    background-color: #1a2234 !important;
+    border: 1px solid #27354f !important;
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+    background-color: #1a2234 !important;
+    border-color: #0dcaf0 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(13, 202, 240, 0.4);
+}
+
+.custom-addon {
+    background-color: #1a2234 !important;
+    border: 1px solid #27354f !important;
+    color: #0dcaf0 !important;
+}
+
+.custom-btn {
+    background-color: rgba(13, 202, 240, 0.15) !important;
+    border: 1px solid #0dcaf0 !important;
+    transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+    background-color: #0dcaf0 !important;
+    color: #0b0f19 !important;
+    box-shadow: 0 0 20px rgba(13, 202, 240, 0.6);
+    transform: translateY(-2px);
+}
+
+.glow-logo {
+    box-shadow: 0 0 15px rgba(13, 202, 240, 0.4);
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.glow-logo:hover {
+    transform: scale(1.05);
+}
+
+.register-link {
+    transition: color 0.2s ease;
+}
+
+.register-link:hover {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}

@@ -1,0 +1,623 @@
+CREATE DATABASE naughty
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE naughty;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    lastname VARCHAR(100) NOT NULL,
+    tipo_doc VARCHAR(20) NOT NULL,
+    document VARCHAR(30) NOT NULL UNIQUE,
+    phone VARCHAR(30),
+    address VARCHAR(255),
+    email VARCHAR(150) NOT NULL UNIQUE,
+    language VARCHAR(30),
+    level VARCHAR(30),
+    role VARCHAR(50),
+    status VARCHAR(30) DEFAULT 'PENDING',
+    active BOOLEAN DEFAULT TRUE,
+    password VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE aichat (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    aiusername VARCHAR(100) NOT NULL,
+    ainame VARCHAR(100) NOT NULL,
+    aivoice VARCHAR(100) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP 
+    	ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_aichat_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE `user_profile_history` (
+  `id` smallint(6) NOT NULL AUTO_INCREMENT,
+  `user_id` smallint(6) DEFAULT NULL,
+  `name` varchar(250) NOT NULL,
+  `lastname` varchar(250) NOT NULL,
+  `phone` varchar(250) NOT NULL,
+  `address` varchar(250) NOT NULL,
+  `lenguage` varchar(250) NOT NULL,
+  `level` varchar(250) NOT NULL,
+  `photo` varchar(250) DEFAULT NULL,
+  `progress` int(11) DEFAULT NULL,
+  `streak` int(11) DEFAULT NULL,
+  `edited_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+DELIMITER //
+CREATE PROCEDURE register_user(
+    IN p_name VARCHAR(100),
+    IN p_lastname VARCHAR(100),
+    IN p_tipo_doc VARCHAR(20),
+    IN p_document VARCHAR(30),
+    IN p_phone VARCHAR(30),
+    IN p_address VARCHAR(255),
+    IN p_email VARCHAR(150),
+    IN p_language VARCHAR(30),
+    IN p_level VARCHAR(30),
+    IN p_role VARCHAR(50),
+    IN p_status VARCHAR(30),
+    IN p_active BOOLEAN,
+    IN p_password VARCHAR(255),
+    OUT p_user_id INT
+)
+BEGIN
+    INSERT INTO users (
+        name,
+        lastname,
+        tipo_doc,
+        document,
+        phone,
+        address,
+        email,
+        language,
+        level,
+        role,
+        status,
+        active,
+        password
+    )
+    VALUES (
+        p_name,
+        p_lastname,
+        p_tipo_doc,
+        p_document,
+        p_phone,
+        p_address,
+        p_email,
+        p_language,
+        p_level,
+        p_role,
+        p_status,
+        p_active,
+        p_password
+    );
+    SET p_user_id = LAST_INSERT_ID();
+END
+DELIMITER ;
+
+
+DELIMITER //
+CREATE DEFINER=`gabriel`@`localhost` PROCEDURE `login`(
+    IN p_email VARCHAR(255)
+)
+BEGIN
+    SELECT
+        id,
+        email,
+        password,
+        role,
+        status,
+        active
+    FROM users
+    WHERE email = p_email
+    LIMIT 1;
+END
+DELIMITER ;
+
+DELIMITER //
+CREATE PROCEDURE register_aichat(
+    IN p_user_id VARCHAR(10),
+    IN p_aiusername VARCHAR(100),
+    IN p_ainame VARCHAR(100),
+    IN p_aivoice VARCHAR(100)
+)
+BEGIN
+    INSERT INTO aichat (
+        user_id,
+        aiusername,
+        ainame,
+        aivoice
+    )
+    VALUES (
+        p_user_id,
+        p_aiusername,
+        p_ainame,
+        p_aivoice
+    );
+END
+DELIMITER ;
+
+DELIMITER ;;
+CREATE DEFINER=`gabriel`@`localhost` PROCEDURE `update_user`(
+    IN p_name VARCHAR(100),
+    IN p_lastname VARCHAR(100),
+    IN p_tipoDoc VARCHAR(50),
+    IN p_document VARCHAR(50),
+    IN p_phone VARCHAR(50),
+    IN p_address VARCHAR(150),
+    IN p_email VARCHAR(150),
+    IN p_language VARCHAR(50),
+    IN p_level VARCHAR(50),
+    IN p_role VARCHAR(50),
+    IN p_status VARCHAR(50),
+    IN p_active INT,
+    IN p_password VARCHAR(255)
+)
+BEGIN
+    UPDATE users
+    SET 
+        name = p_name,
+        lastname = p_lastname,
+        tipoDoc = p_tipoDoc,
+        phone = p_phone,
+        address = p_address,
+        email = p_email,
+        language = p_language,
+        level = p_level,
+        role = p_role,
+        status = p_status,
+        active = p_active,
+        password = COALESCE(p_password, password)
+    WHERE document = p_document;
+END
+DELIMITER ;
+
+INSERT INTO `users` VALUES
+(1,'Gabriel','Masutier','C.C.','79396720','3194036153','5522 Congress Av.','masutier@gmail.com','English','advance','Admin','A',NULL,'$2y$12$jxNXLN6Rr3xj2q/DRWeZUululd50FD.NtrGX478nbif8j6ZFjYUhC','2026-09-06 18:18:05','2026-09-19 13:30:06'),
+(2,'Roberto','Guerrero','C.C.','85333555','3102225566','Avenida de los de aca','gauerr@test.com','English','advance','Student','A',NULL,'$2y$12$rTytwIVECF9gnwEndhciVezeS7jwo1Fh3zCX3iU9yC7qp9ttxn4dm','2026-09-06 19:18:58','2026-09-19 13:30:06'),
+(3,'Viviana','Monroy','C.C.','1111222311','3503337799','6874 Jog Rd.','vivi@test.com','English','advance','Teacher','A',NULL,'$2y$12$ITlEQfZOm.7yWli9bAOtY.GW6osEqKrA6BuUvIYrqiJItS.XbdpKO','2026-09-06 19:30:31','2026-09-19 13:30:06'),
+(4,'Liliana','Rivera','C.C.','57333665','3152223335','9856 Foresthill Rd','lilit@test.com','English','advance','Teacher','A',NULL,'$2y$12$urHnO2FEnIv7g/SkpGY2eOwQkZmEctzFhvjpkpVMnIWFpzQ5HCbF.','2026-09-06 19:33:25','2026-09-19 13:30:06'),
+(8,'pedro','Galindo','C.C.','1122446545','2353235235','Avenida de las Palmas 24-68','gal@test.com','English','advance','Student','A',NULL,'$2y$12$zytLAwvdbdlYCnZoWGc9uuTNOnNQ7R6/SCBwaZEMy3D4eBGTHFTbi','2026-09-06 20:59:26','2026-09-19 13:30:06'),
+(9,'Rhonda','Ferranti','C.C.','1000111552','3502229955','4598 Lake Worth Av','rhonda@test.com','English','advance','Student','A',NULL,'$2y$12$g4J85K4riXc6AuKocCroE.P5Gy7o5qEsXFSLFn7A5EP8R2num.M36','2026-09-06 21:26:36','2026-09-19 13:30:06'),
+(10,'Alejandro','Carrion','C.C.','1111222333','3102225566','Carrera 50 # 63 - 50','carrion@test.com','English','advance','Student','A',NULL,'$2y$12$5.UKWibdSU3hyjrA.HeVwuafnJDOiB8dpVcV2.SadGp90VTld.5Vi','2026-09-15 20:55:29','2026-09-19 13:30:06'),
+(11,'Adriana','Nogueira','C.C.','1000333222','3002225588','4598 Lake Worth Av','adri@test.com','English','advance','Teacher','A',NULL,'$2y$12$.dcSpmM/46sG7ymMnS.8s.JkWiGShjdVlPEYl.PLZnU0hdvmnYYY6','2026-09-16 01:38:03','2026-09-19 13:30:06'),
+(12,'Orlando','Acero','C.C.','1100555666','3002224587','Calle 57 No.12-50','orlan@test.com','English','advance','Student','A',NULL,'$2y$12$O1N0iNOzUif9ZtAGkrVoauV.8bcq2skbblwz7kiQuZNvaxth79s.u','2026-09-16 01:58:15','2026-09-19 13:30:06'),
+(13,'Elizabeth','Regina','C.C.','1000555777','3007775533','5522 Congress Av.','queen@test.com','English','advance','Teacher','A',NULL,'$2y$12$3nMDpWVywK.VjN8WxytQd.R.90kSCTdObmlN1IkVN9w9SZ1l0tGQe','2026-09-16 03:01:06','2026-09-19 13:30:06'),
+(14,'Sofia','Guerrero','C.C.','57333666','3102225566','Avenida de las Americas No. 42-56','sofi@test.com','English','advance','Student','A',NULL,'$2y$12$tLHe5GbeWeXMzEUg4lXByOmcAJVdeuukOl3ZwHoijBxcsku64wVyK','2026-09-16 04:19:48','2026-09-19 13:30:06'),
+(15,'Alberto','Becerra','C.C.','75412632','3105556644','Calle 135 No 45-65','albert@test.com','English','advance','Teacher','A',NULL,'$2y$12$/j3NURIQbN7gYkpLTDn1HOCOYsljVFJ1vvcarHz0uOHZHA59DNJwm','2026-09-16 04:21:59','2026-09-19 13:30:06'),
+(16,'John','Doe','C.C.','1000000000','3000000011','4587 Ocean Dr.','doe@test.com','English','advance','Teacher','A',NULL,'$2y$12$tSg0sfQt84F9uXOKmf4jk.31WC1KznANT1bvdKo0p9DECVMz67Q5O','2026-09-19 13:30:17','2026-09-19 13:30:17'),
+(17,'Albert','Einstein','C.C.','21555666','3194445656','77 Massachusetts Ave, Cambridge','al@test.com','English','advance','Teacher','A',NULL,'$2y$12$7ejhF4NqgYxgIZJMnJAleuBp39xBHAPwzhT0lyoVWvBJs.J5M5sIm','2026-09-19 13:45:07','2026-09-19 13:45:07'),
+(19,'Steven','Maxwell','C.C.','1000111222','3333333333','6874 Jog Rd.','max@test.com','English','advance','Student','A',NULL,'$2y$12$ZdhLUNN.sBDYC5UM3oqv9.mN17FdC9zPYXnmXaLgPUaXe9Rij0jMO','2026-09-19 14:13:11','2026-09-19 14:13:11'),
+(20,'Pedro','Sanchez','C.C.','12223666555','3101112233','5522 Congress Av.','Peter@test.com','English','advance','Student','A',NULL,'$2y$12$B1PHGPGjeZMjzKYIsAgwxOkBwQs4LhNKogL81aDVw4I6DMEMkKL.2','2026-09-19 14:54:56','2026-09-19 14:54:56'),
+(21,'pedro','sanchez','C.C.','101010101','3000122121','calle por donde siempre','pedro123@gmail.com','english','basic','Student','A',NULL,'$2y$12$iPfbh3u1CbNwy6c1MM3MWOCYp35i71eBOX6zGHcmBv2S8J00WSKGm','2026-09-20 13:22:21','2026-09-20 13:22:21'),
+(22,'Georgia','Lass','C.C.','1063966190','3971205762','1235 heaven Dr','grimreaper@test.com','English','B1','Student','A',NULL,'$2y$12$FVbYBu7pXIQfzTWOkS5t6uVjvpgoIglTYHPfJJq0IkIkUFZERQSPW','2026-09-22 14:58:42','2026-09-22 14:58:42'),
+(23,'Baltasar','Ketola','C.C.','78115107','3643473037','23654 Jog Rd','belial@test.com','English','B2','Student','A',NULL,'$2y$12$P/cW8Fwd/RnyLKPENMFKJeN6646v/cGFvZQyOZ4CQKJkPcfooRZCC','2026-09-23 14:45:00','2026-09-23 14:45:00'),
+(24,'Carlos','Saenz','C.C.','10002223','3000000000','Avenida de las Palmas No. 24-52','Saenz@test.com','English','B1','Student','A',NULL,'$2y$12$NLP0QUjGVRR3j/6W4FrRr.XCx3X3JffiMDCc0yn42TRd/sAMnLXEi','2026-09-27 08:17:02','2026-09-27 08:17:02'),
+(25,'Alejandro','Munevar','C.C.','1000222663','3005556644','Calle 65 No. 12-23','munevar@test.com','English','B2','Student','A',NULL,'$2y$12$EqWXU9HFSefg2I1KO/03pem2ihHY8ahYX9KIIrJvlVso3TNBuo0Cu','2026-09-27 13:34:34','2026-09-27 13:34:34'),
+(26,'Abelardo','Ricoche','C.C.','100022253','3001112233','Calle 72 No. 15 -25','rico@test.com','English','B1','Student','A',NULL,'$2y$12$NhR8yox1vIbnhWAu3wU7keQjYj48mToAkAAPAertMhq6DuFAMRiTu','2026-09-27 14:17:41','2026-09-27 14:17:41'),
+(28,'Claudia','Santamaria','C.C.','552123456','3001234567','Carrera 37 No 57 - 34','clau@test.com','English','C1','Student','A',1,'$2a$10$QWnMN93CAEvnSFaEoO2b5O.aVpE4GYzc3TOKWCCjMqpUdukpe2J9y','2026-11-10 19:17:29','2026-11-10 19:17:29');
+
+INSERT INTO `aichat` VALUES
+(2,2,'Rob','Kiki','female','2026-09-18 19:47:00'),
+(3,11,'Adi','Josef','male','2026-09-18 19:47:56'),
+(4,8,'Peter','Gigi','female','2026-09-18 19:51:25'),
+(5,14,'Soffy','Beto','male','2026-09-18 19:51:25'),
+(6,4,'Lilith','Astaroth','male','2026-09-18 19:51:25'),
+(9,1,'Gabo','Stephany','female','2026-09-22 04:31:56'),
+(10,16,'Dead','Jane','female','2026-09-22 04:39:57'),
+(11,22,'Gigi','John','male','2026-09-22 15:23:43');
+
+INSERT INTO `user_profile_history` VALUES
+(1,19,'Steven','Maxwell','3333333333','6874 Jog Rd.','English','advance',NULL,0,0,'2026-09-19 14:13:11'),
+(2,20,'Pedro','Sanchez','3101112233','5522 Congress Av.','English','advance',NULL,0,0,'2026-09-19 14:54:56'),
+(3,21,'pedro','sanchez','3000122121','calle por donde siempre','english','basic',NULL,0,0,'2026-09-20 13:22:21'),
+(4,22,'Georgia','Lass','3971205762','1235 heaven Dr','English','B1',NULL,0,0,'2026-09-22 14:58:42'),
+(5,23,'Baltasar','Ketola','3643473037','23654 Jog Rd','English','B2',NULL,0,0,'2026-09-23 14:45:00'),
+(6,24,'Carlos','Saenz','3000000000','Avenida de las Palmas No. 24-52','English','B1',NULL,0,0,'2026-09-27 08:17:02'),
+(7,25,'Alejandro','Munevar','3005556644','Calle 65 No. 12-23','English','B2',NULL,0,0,'2026-09-27 13:34:34'),
+(8,26,'Abelardo','Ricoche','3001112233','Calle 72 No. 15 -25','English','B1',NULL,0,0,'2026-09-27 14:17:41');
+
+INSERT INTO `appointment_messages` VALUES
+(1,2,4,'Hello, I like to set an appointment to review my english level','2026-09-15 16:31:45','pending','2026-09-15 16:31:45','2026-09-15 16:31:45'),
+(4,1,4,'Testing php to inject data to database','2026-09-15 16:36:21','pending','2026-09-15 16:36:21','2026-09-15 16:36:21'),
+(6,3,4,'Hello, I like to set an appointment to review my english level','2026-09-15 16:43:24','pending','2026-09-15 16:43:24','2026-09-15 16:43:24'),
+(7,17,4,'Testing php to inject data to database','2026-09-15 16:47:48','pending','2026-09-15 16:47:48','2026-09-15 16:47:48'),
+(8,10,4,'Testing php to inject data to database','2026-09-15 16:48:47','pending','2026-09-15 16:48:47','2026-09-15 16:48:47'),
+(9,8,4,'Testing php to inject data to database','2026-09-15 17:11:50','pending','2026-09-15 17:11:50','2026-09-15 17:11:50'),
+(10,15,4,'Testing php to inject data to database','2026-09-15 17:12:15','pending','2026-09-15 17:12:15','2026-09-15 17:12:15'),
+(11,14,3,'Hello, I like to set an appointment to review my english level','2026-09-16 01:42:51','pending','2026-09-16 01:42:51','2026-09-16 01:42:51'),
+(12,12,15,'Testing php database','2026-09-16 04:22:47','pending','2026-09-16 04:22:47','2026-09-16 04:22:47'),
+(13,3,11,'Testing php to inject data to database','2026-09-16 14:21:56','pending','2026-09-16 14:21:56','2026-09-16 14:21:56'),
+(14,13,3,'Quiero aprender ingles...','2026-09-16 20:22:54','pending','2026-09-16 20:22:54','2026-09-16 20:22:54'),
+(15,4,16,'Testing php database','2026-09-19 13:52:04','pending','2026-09-19 13:52:04','2026-09-19 13:52:04'),
+(16,20,13,'Hello, I like to set an appointment to review my english level','2026-09-19 14:22:17','pending','2026-09-19 14:22:17','2026-09-19 14:22:17'),
+(17,11,3,'Quiero aprender ingles...','2026-09-19 14:58:03','pending','2026-09-19 14:58:03','2026-09-19 14:58:03'),
+(18,16,13,'Hello, I like to set an appointment to review my english level','2026-09-20 13:26:56','pending','2026-09-20 13:26:56','2026-09-20 13:26:56'),
+(20,22,16,'I need help with my english','2026-09-22 15:18:14','pending','2026-09-22 15:18:14','2026-09-22 15:18:14'),
+(21,16,11,'I need all the help','2026-09-23 02:09:17','pending','2026-09-23 02:09:17','2026-09-23 02:09:17');
+
+
+CREATE TABLE IF NOT EXISTS preguntas (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    enunciado VARCHAR(255) NOT NULL,
+    opcion_a VARCHAR(100) NOT NULL,
+    opcion_b VARCHAR(100) NOT NULL,
+    opcion_c VARCHAR(100) NOT NULL,
+    opcion_d VARCHAR(100) NOT NULL,
+    respuesta_correcta INT NOT NULL,
+    nivel VARCHAR(10) NOT NULL
+);
+
+
+CREATE TABLE IF NOT EXISTS resultados (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(100) NOT NULL,
+    puntaje INT NOT NULL,
+    nivel VARCHAR(50) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    fecha DATETIME NOT NULL
+);
+
+DELIMITER ;;
+CREATE DEFINER=`gabriel`@`localhost` PROCEDURE `get_user_by_document`(
+    IN p_document VARCHAR(50)
+)
+BEGIN
+    SELECT 
+        name,
+        lastname,
+        tipoDoc,
+        document,
+        phone,
+        address,
+        email,
+        language,
+        level,
+        role,
+        status,
+        active
+    FROM users
+    WHERE document = p_document;
+END
+DELIMITER ;
+
+DELIMITER
+CREATE PROCEDURE get_all_users()
+BEGIN
+    SELECT name, lastname, tipo_Doc, document, phone, address, email, language, level, role, status, active
+    FROM users;
+END
+DELIMITER
+
+
+DELIMITER
+CREATE DEFINER=`gabriel`@`localhost` PROCEDURE `deactivate_user`(
+    IN p_document VARCHAR(50)
+)
+BEGIN
+    UPDATE users
+    SET active = 0
+    WHERE document = p_document;
+END
+DELIMITER ;
+
+DELIMITER
+CREATE PROCEDURE IF NOT EXISTS sp_guardar_resultado(
+    IN p_usuario VARCHAR(100),
+    IN p_puntaje INT,
+    IN p_nivel VARCHAR(50),
+    IN p_status VARCHAR(50),
+    IN p_fecha DATETIME
+)
+BEGIN
+    INSERT INTO resultados (usuario, puntaje, nivel, status, fecha) 
+    VALUES (p_usuario, p_puntaje, p_nivel, p_status, p_fecha);
+END
+DELIMITER;
+
+DELIMITER
+CREATE PROCEDURE IF NOT EXISTS sp_obtener_preguntas()
+BEGIN
+    SELECT id, enunciado, opcion_a, opcion_b, opcion_c, opcion_d, respuesta_correcta, nivel 
+    FROM preguntas;
+END
+DELIMITER
+
+DELIMITER //
+CREATE PROCEDURE sp_obtener_preguntas_aleatorias()
+BEGIN
+    SELECT id, enunciado, opcion_a, opcion_b, opcion_c, opcion_d, respuesta_correcta, nivel
+    FROM preguntas
+    ORDER BY RAND()
+    LIMIT 10;
+END
+DELIMITER ;
+
+INSERT INTO preguntas (enunciado, opcion_a, opcion_b, opcion_c, opcion_d, respuesta_correcta, nivel) VALUES
+-- Nivel A1
+('She ______ to school every morning.', 'walk', 'walks', 'walking', 'walked', 1, 'A1'),
+('Where ______ you live?', 'do', 'does', 'are', 'is', 0, 'A1'),
+('They ______ playing tennis right now.', 'is', 'are', 'am', 'be', 1, 'A1'),
+-- Nivel A2
+('I ______ born in Bogotá in 2004.', 'is', 'are', 'was', 'were', 2, 'A2'),
+('How ______ milk do we have in the fridge?', 'many', 'much', 'any', 'some', 1, 'A2'),
+('She speaks English ______ than her brother.', 'good', 'well', 'better', 'best', 2, 'A2'),
+-- Nivel B1
+('If I ______ enough money, I would buy a new laptop.', 'have', 'had', 'will have', 'have had', 1, 'B1'),
+('Have you ______ been to the United States?', 'ever', 'never', 'always', 'just', 0, 'B1'),
+-- Nivel B2
+('By the time we arrived, the movie ______ already started.', 'has', 'had', 'was', 'would', 1, 'B2'),
+('If she had studied harder, she ______ the exam.', 'will pass', 'would pass', 'would have passed', 'passed', 2, 'B2');
+
+
+INSERT INTO preguntas (enunciado, opcion_a, opcion_b, opcion_c, opcion_d, respuesta_correcta, nivel) VALUES
+-- Nivel A1
+('I ______ a student.', 'is', 'am', 'are', 'be', 1, 'A1'),
+('______ you like pizza?', 'Do', 'Does', 'Are', 'Is', 0, 'A1'),
+('He ______ in a large house.', 'live', 'lives', 'living', 'lived', 1, 'A1'),
+('We ______ to the park yesterday.', 'go', 'goes', 'went', 'going', 2, 'A1'),
+-- Nivel A2
+('She ______ her homework every evening.', 'do', 'does', 'doing', 'did', 1, 'A2'),
+('There aren''t ______ apples left.', 'some', 'any', 'many', 'much', 1, 'A2'),
+('This book is ______ than that one.', 'interesting', 'more interesting', 'most interesting', 'interestinger', 1, 'A2'),
+('I ______ dinner when the phone rang.', 'cook', 'cooks', 'was cooking', 'were cooking', 2, 'A2'),
+-- Nivel B1
+('By next year, I ______ finished my degree.', 'will', 'will have', 'have', 'had', 1, 'B1'),
+('She told me that she ______ tired.', 'is', 'was', 'has been', 'were', 1, 'B1'),
+('You ______ see a doctor if the pain continues.', 'should', 'would', 'could', 'might', 0, 'B1'),
+('I''m not used to ______ up so early.', 'get', 'getting', 'got', 'gotten', 1, 'B1'),
+-- Nivel B2
+('Had I known about the delay, I ______ later.', 'would come', 'would have come', 'will come', 'came', 1, 'B2'),
+('The report ______ by the end of the day.', 'must complete', 'must be completed', 'must completing', 'must be completing', 1, 'B2'),
+('Not until she arrived ______ the truth.', 'did I realize', 'I realized', 'I did realize', 'I have realized', 0, 'B2'),
+('She wishes she ______ more time to study.', 'has', 'had', 'have', 'having', 1, 'B2');
+
+DELIMITER //
+CREATE PROCEDURE sp_registrar_pregunta(
+    IN p_enunciado TEXT,
+    IN p_opcion_a VARCHAR(255),
+    IN p_opcion_b VARCHAR(255),
+    IN p_opcion_c VARCHAR(255),
+    IN p_opcion_d VARCHAR(255),
+    IN p_respuesta_correcta VARCHAR(255),
+    IN p_nivel VARCHAR(50)
+)
+BEGIN
+    INSERT INTO preguntas (
+        enunciado, 
+        opcion_a, 
+        opcion_b, 
+        opcion_c, 
+        opcion_d, 
+        respuesta_correcta, 
+        nivel
+    ) VALUES (
+        p_enunciado, 
+        p_opcion_a, 
+        p_opcion_b, 
+        p_opcion_c, 
+        p_opcion_d, 
+        p_respuesta_correcta, 
+        p_nivel
+    );
+END
+DELIMITER ;
+
+CREATE TABLE event (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    event_name VARCHAR(100) NOT NULL,
+    description VARCHAR(1000) NOT NULL,
+    place_name VARCHAR(100) NOT NULL,
+    address VARCHAR(100) NOT NULL,
+    created_by INT NOT NULL,
+    event_datetime DATETIME,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_event_created_by_users
+        FOREIGN KEY (created_by) REFERENCES users(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+DELIMITER //
+CREATE DEFINER=`gabriel`@`localhost` PROCEDURE `naughty`.`sp_create_event`(
+    IN p_event_name VARCHAR(100),
+    IN p_description VARCHAR(1000),
+    IN p_place_name VARCHAR(100),
+    IN p_address VARCHAR(100),
+    IN p_created_by INT,
+    IN p_event_datetime DATETIME
+)
+BEGIN
+    INSERT INTO event (
+        event_name,
+        description,
+        place_name,
+        address,
+        created_by,
+        event_datetime
+    )
+    VALUES (
+        TRIM(p_event_name),
+        TRIM(p_description),
+        TRIM(p_place_name),
+        TRIM(p_address),
+        p_created_by,
+        p_event_datetime
+    );
+END
+DELIMITER ;
+
+DELIMITER //
+CREATE PROCEDURE IF NOT EXISTS sp_obtain_events()
+BEGIN
+    SELECT id, event_name, description, place_name, address, created_by, event_datetime 
+    FROM event
+    WHERE event_datetime >= CURDATE();
+END
+DELIMITER
+
+
+DELIMITER //
+CREATE PROCEDURE get_event_by_document(
+    IN p_doc VARCHAR(100)
+)
+BEGIN
+    SELECT
+        event_name,
+        description,
+        place_name,
+        address,
+        created_by,
+        event_datetime
+    FROM event
+    WHERE document_number = p_doc
+    LIMIT 1;
+END
+DELIMITER ;
+
+DELIMITER //
+CREATE PROCEDURE get_event_by_id(
+    IN p_doc VARCHAR(100)
+)
+BEGIN
+    SELECT
+        event_name,
+        description,
+        place_name,
+        address,
+        created_by,
+        event_datetime
+    FROM event
+    WHERE id = p_doc
+    LIMIT 1;
+END
+DELIMITER ;
+
+
+DELIMITER //
+CREATE PROCEDURE update_event(
+    IN p_event_name VARCHAR(150),
+    IN p_description TEXT,
+    IN p_place_name VARCHAR(150),
+    IN p_address VARCHAR(255),
+    IN p_event_datetime VARCHAR(50), -- or DATETIME if your column is DATETIME
+    IN p_doc VARCHAR(100)
+)
+BEGIN
+    UPDATE event
+    SET
+        event_name = p_event_name,
+        description = p_description,
+        place_name = p_place_name,
+        address = p_address,
+        event_datetime = p_event_datetime
+    WHERE document_number = p_doc; -- adjust column name to match your table
+END
+DELIMITER ;
+
+
+
+CREATE TABLE teacher_docs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    document_name VARCHAR(150) NOT NULL,
+    original_filename VARCHAR(255) NOT NULL,
+    stored_filename VARCHAR(255) NOT NULL,
+    file_path VARCHAR(500) NOT NULL,
+    mime_type VARCHAR(100) NOT NULL,
+    verification_status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    review_notes TEXT NULL,
+    reviewed_by INT NULL,
+    upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    reviewed_at TIMESTAMP NULL,
+    CONSTRAINT fk_teacher_docs_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(id),
+    INDEX idx_teacher_docs_user (user_id),
+    INDEX idx_teacher_docs_status (verification_status),
+) ENGINE=InnoDB;
+
+
+DELIMITER //
+CREATE PROCEDURE register_teacher_document(
+    IN p_user_id INT,
+    IN p_document_name VARCHAR(255),
+    IN p_original_filename VARCHAR(255),
+    IN p_stored_filename VARCHAR(255),
+    IN p_file_path VARCHAR(500),
+    IN p_mime_type VARCHAR(100),
+    IN p_file_size BIGINT,
+    OUT p_result SMALLINT
+)
+BEGIN
+    DECLARE v_role VARCHAR(30);
+    DECLARE v_status VARCHAR(30);
+    SELECT role, status
+    INTO v_role, v_status
+    FROM users
+    WHERE id = p_user_id
+      AND active = 1;
+    IF v_role = 'TEACHERS' AND v_status = 'STANDBY' THEN
+        INSERT INTO teacher_docs (
+            user_id,
+            document_type,
+            original_filename,
+            stored_filename,
+            file_path,
+            mime_type,
+            file_size
+        )
+        VALUES (
+            p_user_id,
+            p_document_type,
+            p_original_filename,
+            p_stored_filename,
+            p_file_path,
+            p_mime_type,
+            p_file_size
+        );
+        SET p_result = 1;
+    ELSE
+        SET p_result = 0;
+    END IF;
+
+END
+DELIMITER ;
+
+DELIMITER //
+CREATE PROCEDURE get_teacher_documents(
+    IN p_user_id INT
+)
+BEGIN
+    SELECT
+        id,
+        user_id,
+        document_type,
+        original_filename,
+        verification_status,
+        review_notes,
+        upload_date,
+        reviewed_at
+    FROM teacher_docs
+    WHERE user_id = p_user_id
+    ORDER BY upload_date DESC;
+END
+DELIMITER ;
+
+DESCRIBE teacher_docs;
+
+SHOW PROCEDURE STATUS
+WHERE Db = 'naughty';

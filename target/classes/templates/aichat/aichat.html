@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="img/logo/logoNaughtyVoices2.png">
+    <title>Naughty Voices - Ai Chat</title>
+
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/chat.css">
+
+</head>
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <div class="col-11 mx-auto">
+                <div class="row">
+                    <div class="col-4 mx-auto">
+                        <img class="imgchat mx-auto logo-round-borde" src="../img/logo/naughty voices logo 3.png" alt="naughtu_logo">
+                    </div>
+                    
+                    <div class="col-4 mx-auto">
+                        <h1>Naughty Voices</h1>
+                    </div>
+
+                    <div class="col-4 mx-auto">
+                        <a class="btn btn-dark btn-sm" th:href="@{/}">Salir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="messages-area" id="messagesArea">
+            <!-- Initial Welcome Message -->
+            <div class="message ai">
+                Hello! I'm Leo. How can I help you today?
+            </div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">Leo is typing...</div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Type your message here..." autocomplete="off">
+            <button id="sendBtn" type="button">Send</button>
+        </div>
+    </div>
+
+<script src="/js/chat.js"></script>
+
+</body>
+</html>

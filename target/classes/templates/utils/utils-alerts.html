@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <!-- Alerta de Exito -->
+    <div th:fragment="alerts">
+        <!-- Alerta de Éxito -->
+        <div th:if="${mensajeExito}" class="alert-success" style="background-color: #d4edda; color: #155724; padding: 15px; margin-bottom: 20px; border: 1px solid #c3e6cb; border-radius: 4px;">
+            <p th:text="${mensajeExito}" style="margin: 0;"></p>
+        </div>
+
+        <!-- Alerta de Error -->
+        <div th:if="${mensajeError}" class="alert-danger" style="background-color: #f8d7da; color: #721c24; padding: 15px; margin-bottom: 20px; border: 1px solid #f5c6cb; border-radius: 4px;">
+            <p th:text="${mensajeError}" style="margin: 0;"></p>
+        </div>
+    </div>
+
+</body>
+</html>

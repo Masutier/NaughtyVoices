@@ -1,0 +1,55 @@
+/* AI voice in config chat */
+/* Hide the actual radio button */
+.image-radio input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Style the image container */
+.image-radio img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+}
+
+/* Add a border on hover */
+.image-radio img:hover {
+    border-color: #ccc;
+    opacity: 0.8;
+}
+
+/* Style the image when the radio is checked */
+.image-radio input[type="radio"]:checked + img {
+    border-color: #007bff; /* Bootstrap primary blue */
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+    transform: scale(1.05);
+}
+
+
+.voice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: 1rem .5rem;
+  min-height: 140px;          /* equal heights for both cards */
+}
+
+.imgchat {
+  width: 64px;                /* fixed box so both match */
+  height: 64px;
+  object-fit: contain;        /* scales down without stretching/distorting */
+  max-width: 100%;
+}
+
+.voice-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}

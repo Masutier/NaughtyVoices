@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="img/logo/logoNaughtyVoices2.png">
+    <title>Naughty Voices - Test Inicial</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body class="custom-body" style="background-color: #121212; color: #e0e0e0;">
+    <div th:replace="~{utils/utils-navbar :: navbar}"></div>
+    
+    <div th:if="${mensajeExito}" class="alert alert-info" th:text="${mensajeExito}"></div>
+    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+
+    <main class="container my-5">
+        <div class="text-center">
+            <img class="imglogpage mx-auto logo-round-borde mt-3 mb-4 glow-logo" src="img/logo/naughty voices logo 3.png" alt="naughty_logo" style="width: 100px; height: 100px; object-fit: cover;">
+        </div>
+
+        <section class="py-5 text-center">
+            <div class="col-lg-6 col-md-8 col-11 mx-auto custom-card shadow-lg rounded-4 p-5" style="background-color: #1e1e1e;">
+                <h1 class="fw-bold text-white mb-3">Test de Nivel de Inglés</h1>
+                <p class="text-info mb-4">Evalúa tus conocimientos con nuestras 10 preguntas interactivas.</p>
+                <a th:href="@{/empezar}" class="btn btn-outline-info btn-lg text-white fw-semibold">Comenzar Test</a>
+            </div>
+        </section>
+
+    </main>
+
+    <div th:replace="~{utils/utils-footer :: footer}"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

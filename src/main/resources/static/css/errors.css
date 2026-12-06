@@ -1,0 +1,56 @@
+
+
+body {
+    font-family: Arial;
+    margin: 20px;
+    background-color: #101728;
+    color: aliceblue;
+}
+
+.imglogo {
+    display: block;
+    margin: auto;
+    width: 30%
+}
+
+
+.alarm-backcol {
+    color: #d7e1f0;
+    background-color: #c51714;
+}
+.error-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa; /* Gris muy suave de fondo */
+}
+
+.error-code {
+    font-size: 8rem;
+    font-weight: 800;
+    color: #dc3545; /* Rojo Bootstrap */
+    line-height: 1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.error-message {
+    font-size: 1.25rem;
+    color: #6c757d;
+    margin-bottom: 2rem;
+}
+
+/* Pequeña animación de entrada */
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ajuste para móviles */
+@media (max-width: 576px) {
+    .error-code { font-size: 5rem; }
+}

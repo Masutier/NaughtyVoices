@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="img/logo/logoNaughtyVoices2.png">
+    <title>Naughty Voices - Questions</title>
+
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+<body class="custom-body">
+    <div th:replace="~{utils/utils-navbar :: navbar}"></div>
+    
+    <div th:if="${mensajeExito}" class="alert alert-info" th:text="${mensajeExito}"></div>
+    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+
+    <section id="register" class="py-5">
+        <div class="text-center">
+            <img class="imglogpage mx-auto logo-round-borde mt-3 mb-4 glow-logo" src="/img/logo/naughty voices logo 3.png" alt="naughty_logo" style="width: 100px; height: 100px; object-fit: cover;">
+        </div>
+
+        <div class="col-lg-9 col-md-9 col-11 mx-auto custom-card shadow-lg rounded-4 p-4 p-md-5 mb-5">
+
+            <div class="row align-items-center mb-4">
+                <div class="col-auto">
+                    <img class="imgprof logo-round-borde" src="/img/logo/naughty voices logo 3.png" alt="naughty_logo" style="width: 55px; height: 55px; object-fit: cover;">
+                </div>
+                <div class="col">
+                    <h1 class="fw-bold text-white mb-0 glow-text">Questions</h1>
+                    <p class="text-info opacity-75 mb-0 small">All the questions</p>
+                </div>
+                <div class="col" style="text-align:right">
+                    <button onclick="exportarExcel()" class="btn btn-primary">Exportar Excel</button>
+                    <button onclick="exportarPDF()" class="btn btn-primary">Exportar PDF</button>
+                </div>
+            </div>
+
+            <div class="border rounded overflow-hidden">
+                <table id="tablaExport" class="table table-striped m-0 table-borderless" data-bs-theme="dark">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Question</th>
+                            <th>option 1</th>
+                            <th>option 2</th>
+                            <th>Option 3</th>
+                            <th>Option 4</th>
+                            <th>Respuesta</th>
+                            <th>Nivel</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="question : ${allQuestions}">
+                            <td th:text="${question.id}"></td>
+                            <td th:text="${question.enunciado}"></td>
+                            <td th:text="${question.opciones[0]}"></td>
+                            <td th:text="${question.opciones[1]}"></td>
+                            <td th:text="${question.opciones[2]}"></td>
+                            <td th:text="${question.opciones[3]}"></td>
+                            <td th:text="${question.respuestaCorrecta}"></td>
+                            <td th:text="${question.nivel}"></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <div th:replace="~{utils/utils-footer :: footer}"></div>
+
+    <style>
+        /* Hides the 2nd column (both header and data cells) */
+        table td:nth-child(9),
+        table th:nth-child(9),
+        table td:nth-child(10),
+        table th:nth-child(10) {
+            display: none;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <!-- Libreria para exportar a archivo Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+        <!-- Librerias para exportar a archivo PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="js/exportpdfxls.js" defer></script>
+
+</body>
+</html>
+
