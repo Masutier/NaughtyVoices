@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="img/logo/logoNaughtyVoices2.png">
-    <title>Naughty Voices - Events</title>
+    <link rel="icon" type="image/png" th:href="@{/img/logo/naughty%20voices%20logo%20DF.png}">
+    <title>Naughty Voices - Create Event</title>
 
-    <link rel="stylesheet" href="css/bootstrap.css">
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+
 </head>
 <body class="custom-body">
     <div th:replace="~{utils/utils-navbar :: navbar}"></div>
@@ -17,7 +18,10 @@
 
     <main class="container my-5">
         <div class="text-center">
-            <img class="imglogpage mx-auto logo-round-borde mt-3 mb-4 glow-logo" src="img/logo/naughty voices logo 3.png" alt="naughty_logo" style="width: 100px; height: 100px; object-fit: cover;">
+            <img class="mx-auto logo-round-borde mt-3 mb-4 glow-logo"
+                 th:src="@{/img/logo/naughty%20voices%20logo%20DF.png}"
+                 alt="Naughty Voices logo"
+                 style="width: 100px; height: 100px; object-fit: cover;">
         </div>
 
         <div class="row justify-content-center">
@@ -26,53 +30,58 @@
 
                     <div class="row align-items-center mb-4">
                         <div class="col-auto">
-                            <img class="imgprof logo-round-borde" src="img/logo/naughty voices logo 3.png" alt="naughty_logo" style="width: 55px; height: 55px; object-fit: cover;">
+                            <img class="logo-round-borde"
+                                 th:src="@{/img/logo/naughty%20voices%20logo%20DF.png}"
+                                 alt="Naughty Voices logo"
+                                 style="width: 55px; height: 55px; object-fit: cover;">
                         </div>
                         <div class="col">
-                            <h1 id="formulario" class="fw-bold text-white mb-0 glow-text">Create Event</h1>
+                            <h1 id="formulario" class="fw-bold text-white mb-0">Create Event</h1>
                             <p class="text-info opacity-75 mb-0 small">Fill in the details to register an event</p>
                         </div>
                     </div>
 
-                    <form id="form_register" action="/createEvent" method="POST">
+                    <form id="form_register" th:action="@{/createEvent}" method="POST">
 
-                        <input class="form-control" type="hidden" name="created_by" id="FormControl1" value="2">
+                        <input type="hidden" name="created_by" id="FormControl1" value="2">
 
                         <div class="row g-3">
                             <div class="col-md-12">
-                                <label for="event_name" class="form-label fw-semibold text-info">event_name</label>
-                                <input class="form-control form-control-lg custom-input" type="text" name="event_name" id="event_name" required>
+                                <label for="event_name" class="form-label fw-semibold text-info">Event name</label>
+                                <input class="form-control form-control-lg custom-input" type="text" name="event_name" id="event_name" placeholder="e.g. English Conversation Night" required>
                             </div>
                         </div>
 
                         <div class="row g-3 mt-2">
                             <div class="col-md-12">
                                 <label for="description" class="form-label fw-semibold text-info">Description</label>
-                                <input class="form-control form-control-lg custom-input" type="text" name="description" id="description" required>
+                                <input class="form-control form-control-lg custom-input" type="text" name="description" id="description" placeholder="What is this event about?" required>
                             </div>
                         </div>
 
                         <div class="row g-3 mt-2">
                             <div class="col-md-12">
-                                <label for="place_name" class="form-label fw-semibold text-info">place_name</label>
-                                <input class="form-control form-control-lg custom-input" type="text" name="place_name" id="place_name" required>
+                                <label for="place_name" class="form-label fw-semibold text-info">Place name</label>
+                                <input class="form-control form-control-lg custom-input" type="text" name="place_name" id="place_name" placeholder="e.g. Central Library" required>
                             </div>
                         </div>
 
                         <div class="row g-3 mt-2">
                             <div class="col-md-12">
-                                <label for="address" class="form-label fw-semibold text-info">address</label>
-                                <input class="form-control form-control-lg custom-input" type="text" name="address" id="address" required>
+                                <label for="address" class="form-label fw-semibold text-info">Address</label>
+                                <input class="form-control form-control-lg custom-input" type="text" name="address" id="address" placeholder="Street, number, city" required>
                             </div>
                         </div>
 
                         <div class="row g-3 mt-2">
-                            <label for="event-datetime" class="form-label fw-semibold text-info">Event date</label>
-                            <input type="datetime-local" id="event-datetime" name="event_datetime" required>
+                            <div class="col-md-12">
+                                <label for="event-datetime" class="form-label fw-semibold text-info">Date and time</label>
+                                <input class="form-control form-control-lg custom-input" type="datetime-local" id="event-datetime" name="event_datetime" required>
+                            </div>
                         </div>
 
                         <div class="d-grid gap-2 col-md-6 mx-auto mt-5">
-                            <button class="btn btn-outline-info btn-lg text-white fw-semibold shadow-sm custom-btn" type="submit">Create</button>
+                            <button class="btn btn-outline-info btn-lg text-white fw-semibold shadow-sm custom-btn" type="submit">Create event</button>
                         </div>
 
                     </form>
@@ -83,9 +92,7 @@
 
     <div th:replace="~{utils/utils-footer :: footer}"></div>
 
-
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
+    <script src="js/calendarSet.js" defer></script>
 </body>
 </html>

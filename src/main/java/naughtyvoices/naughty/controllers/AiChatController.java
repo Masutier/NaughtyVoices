@@ -36,7 +36,7 @@ public class AiChatController {
         String result = aichat.configAiChat();
 
         if (result != null &&
-            result.startsWith("AI chat configurado exitosamente")) {
+            result.startsWith("AI chat config successful")) {
             model.addAttribute("mensaje", result);
         } else {
             model.addAttribute("error", result);

@@ -78,7 +78,7 @@ table, th, td {
 }
 
 .ai-color{
-    color: #11e6ea;
+    color: #046e70;
 }
 
 .w {
@@ -111,6 +111,11 @@ table, th, td {
 
 .backcol {
     background-color: #1c2737;
+}
+
+.backcard {
+    background-color: #1c2737;
+    color: aqua;
 }
 
 .spacecard {
@@ -226,3 +231,19 @@ table, th, td {
     color: #ffffff !important;
     text-decoration: underline !important;
 }
+
+
+/* Calendar/clock icon of the date picker in light color on the dark field */
+.custom-input[type="datetime-local"] { 
+    color-scheme: dark; 
+}
+
+/* Chrome autofill paints fields white/yellow: keep the dark fill */
+.custom-input:-webkit-autofill,
+.custom-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #1a2234 inset;
+    -webkit-text-fill-color: #083272;
+    caret-color: #083272;
+}
+
+.custom-input::placeholder { color: #7d8ca6; }

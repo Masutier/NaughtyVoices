@@ -125,8 +125,9 @@ public class UserController {
 
 
     @GetMapping("/logout")
-    public String logout(HttpSession session) {
+    public String logout(HttpSession session, RedirectAttributes redirectAttrs) {
         session.invalidate();
+        redirectAttrs.addFlashAttribute("error", "You have logout successful");
         return "redirect:/login";
     }
 

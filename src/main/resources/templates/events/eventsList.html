@@ -35,11 +35,11 @@
                 <div class="row row-cols-1 md:row-cols-3 g-4">
                     <div class="col-md-4" th:each="item : ${allEvents}">
                         <div class="col">
-                            <div class="card">
+                            <div class="card backcard">
                                 <div class="card-header">
                                     <h4 class="card-title" th:text="${item.event_name}">Card title</h4>
                                     <ul th:if="${isAdmin}" class="navbar-nav me-auto mb-2 mb-lg-0">
-                                        <a class="btn btn-sm btn-success" th:href="@{/editEvent(id=${item.id})}">Editar</a>
+                                        <a class="btn btn-lg btn-success" th:href="@{/editEvent(id=${item.id})}">Edit</a>
                                     </ul>
                                 </div>
 

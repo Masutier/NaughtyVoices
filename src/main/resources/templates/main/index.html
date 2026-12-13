@@ -3,168 +3,151 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="img/logo/logoNaughtyVoices2.png">
+    <link rel="icon" type="image/png" th:href="@{/img/logo/naughty%20voices%20logo%20DF.png}">
     <title>Naughty Voices - Home</title>
 
-    <link rel="stylesheet" href="css/bootstrap.css">
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
-<body class="custom-body">
+<body class="custom-body nv">
     <div th:replace="~{utils/utils-navbar :: navbar}"></div>
 
-    <div th:if="${mensajeExito}" class="alert alert-info" th:text="${mensajeExito}"></div>
-    <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+    <!-- Mensajes de los controladores (mensajeExito, error y mensajeError) -->
+    <div class="container nv-alerts">
+        <div th:if="${mensajeExito}" class="alert alert-info" role="status" th:text="${mensajeExito}"></div>
+        <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+        <div th:if="${mensajeError}" class="alert alert-danger" role="alert" th:text="${mensajeError}"></div>
+    </div>
 
-    <section id="logos">
-        <div class="col-7 mx-auto round-borde backcol mt-5 p-5">
+    <main class="container">
 
-            <div class="row">
-                <div class="col-6 mx-auto">
-                    <img class="imglogo mx-auto logo-round-borde" src="img/logo/naughty voices logo 3.png" alt="naughtu_logo">
+        <!-- ===== HERO + CARRUSEL ===== -->
+        <section id="inicio" class="nv-block nv-panel">
+            <div class="row align-items-center g-5">
+                <div class="col-12 col-lg-5">
+                    <img class="nv-logo glow-logo" th:src="@{/img/logo/naughty%20voices%20logo%20DF.png}" alt="Logo de Naughty Voices">
+                    <h1><span class="d-block">Welcome to</span>Naughty Voices</h1>
+                    <p class="mt-3 fs-5">Clases de inglés con profesores nativos y práctica de conversación con inteligencia artificial.</p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a class="nv-btn nv-btn--ghost" href="#clases">Cómo son las clases</a>
+                    </div>
+
+                    <ul class="nv-links">
+                        <li><a href="#clases">Clases</a></li>
+                        <li><a href="#profesores">Profesores</a></li>
+                        <li><a href="#ia">IA</a></li>
+                       
+                     
+                    </ul>
                 </div>
 
-                <div class="col-6 mx-auto">
-                    <div mx-auto mt-3 mb-3>
-                        <h2 class="mt-4 c">Welcome to</h2>
-                    </div>
-                    <div mx-auto mt-3 mb-3>
-                        <h1 class="c">Naughty Voices</h1>
+                <div class="col-12 col-lg-7">
+                    <div id="nvCarousel" class="carousel slide nv-carousel" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#nvCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+                            <button type="button" data-bs-target="#nvCarousel" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+                            <button type="button" data-bs-target="#nvCarousel" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img class="d-block w-100" th:src="@{/img/logo/carrusel-1.png}" alt="Dos personas resolviendo un ejercicio de traducción en una tablet">
+                                <div class="carousel-caption">Ejercicios guiados</div>
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" th:src="@{/img/logo/carrusel-2.png}" alt="Grupo de estudiantes practicando inglés en una biblioteca">
+                                <div class="carousel-caption">Aprende en grupo</div>
+                            </div>
+                            <div class="carousel-item">
+                                <img class="d-block w-100" th:src="@{/img/logo/carrusel-3.png}" alt="Estudiante usando un tutor de idiomas con IA en su tablet">
+                                <div class="carousel-caption">Resuelve dudas con la IA en vivo</div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#nvCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#nvCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
                     </div>
                 </div>
             </div>
+        </section>
 
-        </div>
-    </section>
-    
-    <section id="clases">
-        <div class="col-10 mx-auto round-borde backcol mt-5 p-5">
-
-            <div class="row">
-                <div class="col-5 mx-auto p-5">
-                    <h1>Tus Clases Donde Quieras</h1>
-
-                    <h3>Clases virtuales o presenciales.</h3>
-
-                    <p>Nuestros profesores te díctan clase en el lugar de tu preferencia.
-                        en zonas rurales o en la ciudad
-                    </p>
-                    <p>Nuestros profesores te díctan clase en el lugar de tu preferencia.
-                        en zonas rurales o en la ciudad
-                    </p>
-                    <p>Nuestros profesores te díctan clase en el lugar de tu preferencia.
-                        en zonas rurales o en la ciudad
-                    </p>
+        <!-- ===== CLASES ===== -->
+        <section id="clases" class="nv-block nv-panel">
+            <div class="row align-items-center g-5">
+                <div class="col-12 col-lg-5">
+                    <h2>Tus clases donde quieras</h2>
+                    <h3 class="mt-3 text-info">Clases virtuales o presenciales</h3>
+                    <p class="mt-3">Nuestros profesores te dictan clase en el lugar de tu preferencia, en zonas rurales o en la ciudad.</p>
+                   
                 </div>
-
-                <div class="col-7 mx-auto">
-                    <img class="imglogo mx-auto imgprof" src="img/ParqueProfesor.png">
+                <div class="col-12 col-lg-7">
+                    <img class="nv-photo" th:src="@{/img/ParqueProfesor.png}" alt="Grupo tomando clase al aire libre">
                 </div>
             </div>
+        </section>
 
-        </div>
-    </section>
-
-    <section id="teachers">
-        <div class="col-10 mx-auto round-borde backcol mt-5 p-5">
-
-            <div class="row">
-                <div class="col-7 mx-auto">
-                    <img class="imglogo mx-auto imgprof" src="img/discussing.png">
+        <!-- ===== PROFESORES ===== -->
+        <section id="profesores" class="nv-block nv-panel">
+            <div class="row align-items-center g-5">
+                <div class="col-12 col-lg-7 order-2 order-lg-1">
+                    <img class="nv-photo" th:src="@{/img/logo/profesor.png}" alt="Profesor conversando con una estudiante en clase">
                 </div>
-
-                <div class="col-5 mx-auto p-5">
-                    <h1>Todos los profesores son extranjeros</h1>
-
-                    <h3>Diferentes Paises y diferentes lenguajes.</h3>
-
-                    <p>Todos nuestros profesores son nativos de países angloparlantes como: Estados Unidos, Inglaterra, Canadá, Jamaica Australia, Irlanda, entre otros.</p>
-                    <p>Certificados para enseñar inglés con experiencia. Al finalizar cada uno de los niveles recibirás un certificado.</p>
-                    <p>Todos nuestros profesores de inglés cuentan con amplia experiencia internacional en la enseñanza del idioma ingles.</p>
+                <div class="col-12 col-lg-5 order-1 order-lg-2">
+                    <h2>Todos los profesores son extranjeros</h2>
+                    <h3 class="mt-3 text-info">Diferentes países y diferentes acentos</h3>
+                    <p class="mt-3">Son nativos de países angloparlantes como Estados Unidos, Inglaterra, Canadá, Jamaica, Australia e Irlanda.</p>
+                    <p>Están certificados para enseñar inglés, tienen experiencia internacional y al terminar cada nivel recibes un certificado.</p>
                 </div>
             </div>
+        </section>
 
-        </div>
-    </section>
+        <!-- ===== IA ===== -->
+        <section id="ia" class="nv-block nv-panel">
+            <div class="row align-items-center g-5">
+                <div class="col-12 col-lg-5">
+                    <h2>Practica hablando con la IA</h2>
+                    <p class="mt-3">Conversa cuando quieras con un tutor de inteligencia artificial que responde tus dudas al instante.</p>
 
-    <section id="ia">
-        <div class="col-10 mx-auto round-borde backcol mt-5 p-5">
-            <div class="container text-center">
-                <div class="row g-2">
-
-                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
-                        <div class="row">
-                            <div class="col-2 v">
-                                <h1>1</h1>
-                            </div>
-                            <div class="col-9 v">
-                                <h3>Conversación con la IA</h3>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
-                        <div class="row">
-                            <div class="col-2 v">
-                                <h1>2</h1>
-                            </div>
-                            <div class="col-9 v">
-                                <h3>Clase personalizadas</h3p>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
-                        <div class="row">
-                            <div class="col-2 v">
-                                <h1>3</h1>
-                            </div>
-                            <div class="col-9 v">
-                                <h3>Clase a empresas</h3>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
-                        <div class="row">
-                            <div class="col-2 v">
-                                <h1>4</h1>
-                            </div>
-                            <div class="col-9 v">
-                                <h3>Eventos multiculturales</h3>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
-                        <div class="row">
-                            <div class="col-2 v">
-                                <h1>5</h1>
-                            </div>
-                            <div class="col-9 v">
-                                <h3>Pronunciación y acento</h3>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div class="col-3 backbutt corner-borde borde m-5 p-3">
-                        <div class="row">
-                            <div class="col-2 v">
-                                <h1>6</h1>
-                            </div>
-                            <div class="col-9 v">
-                                <h3>Traducción de documentos</h3>
-                            </div>
-                        </div>
-                        
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <th:block th:if="${loggedInUser == null}">
+                            <a class="nv-btn nv-btn--primary" th:href="@{/register}">Crear cuenta</a>
+                            <a class="nv-btn nv-btn--ghost" th:href="@{/login}">Ya tengo cuenta</a>
+                        </th:block>
+                        <a th:if="${loggedInUser != null}" class="nv-btn nv-btn--primary" th:href="@{/confaichat}">Abrir el chat</a>
                     </div>
                 </div>
+                <div class="col-12 col-lg-7">
+                    <img class="nv-photo" th:src="@{/img/logo/imag.png}" alt="Mujer conversando con un asistente de IA desde su celular">
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <div th:replace="~{utils/utils-footer :: footer}"></div>
+        <!-- ===== SERVICIOS (burbujas de conversación) ===== -->
+        <section id="servicios" class="nv-block">
+            <h2 class="text-center">Todo lo que puedes hacer aquí</h2>
+            <ul class="nv-chat">
+                <li class="nv-bubble">Conversación con la IA</li>
+                <li class="nv-bubble">Clases personalizadas</li>
+                <li class="nv-bubble">Clases para con profesores internacionales</li>
+                <li class="nv-bubble">Eventos multiculturales</li>
+                <li class="nv-bubble">Pronunciación y acento</li>
+                <li class="nv-bubble">Traducción de documentos</li>
+            </ul>
+        </section>
 
+    <div class="nv-footer-wrap">
+        <div th:replace="~{utils/utils-footer :: footer}"></div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
 </body>
 </html>

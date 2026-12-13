@@ -1,4 +1,3 @@
-
 package naughtyvoices.naughty.utilities;
 
 import jakarta.servlet.http.HttpSession;
@@ -29,7 +28,8 @@ public class AuthorizationUtil {
 
         SessionUser user = getLoggedInUser(session);
 
-        return user != null;
+        return user != null &&
+            role.name().equals(user.role());
     }
 
 }

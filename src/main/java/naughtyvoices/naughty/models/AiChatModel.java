@@ -38,7 +38,7 @@ public class AiChatModel {
                 insert.setString(4, aivoice);
                 insert.execute();
 
-            return "Ai configurada exitosamente";
+            return "AI chat config successful";
 
         } catch (SQLException e) {
             e.printStackTrace();

@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+</head> 
 <body>
     <footer th:fragment="footer" id="footer">
         <div class="row mt-5">
@@ -13,6 +16,9 @@
                 <p style="font-size: 20px;">Información sobre el proyecto
                     <br>Gabriel Masutier
                     <br>gabrielmasutier@gmail.com
+                    <br>Juan David Bajica
+                    <br>bajicajuanseptimo@gmail
+                    
                 </p>
             </div>
             <div class="col-4 c">
@@ -21,22 +27,22 @@
                 <div class="row mx-auto">
                     <div class="col-3 c">
                         <a href="https://www.facebook.com/SENA/" target="_blank">
-                            <img class="round imgreg mx-auto mb-3" src="img/redes/facebook.png" alt="imglogo">
+                            <img class="round imgreg mx-auto mb-3" th:src="@{/img/redes/facebook.png}" alt="Facebook del SENA">
                         </a>
                     </div>
                     <div class="col-3 c">
                         <a href="https://www.instagram.com/senacomunica/" target="_blank">
-                            <img class="round imgreg mx-auto mb-3" src="img/redes/instagram.png" alt="instagram">
+                            <img class="round imgreg mx-auto mb-3" th:src="@{/img/redes/instagram.png}" alt="Instagram del SENA">
                         </a>
                     </div>
                     <div class="col-3 c">
                         <a href="https://twitter.com/SENAComunica?ref_src=twsrc%5Etfw%7Ctwcamp%5Eembeddedtimeline%7Ctwterm%5Escreen-name%3ASENAComunica%7Ctwcon%5Es2" target="_blank">
-                            <img class="round imgreg mx-auto mb-3" src="img/redes/twiter.png" alt="instagram">
+                            <img class="round imgreg mx-auto mb-3" th:src="@{/img/redes/twiter.png}" alt="X (Twitter) del SENA">
                         </a>
                     </div>
                     <div class="col-3 c">
                         <a href="https://www.youtube.com/user/SENATV" target="_blank">
-                            <img class="round imgreg mx-auto mb-3" src="img/redes/YouTube.png" alt="instagram">
+                            <img class="round imgreg mx-auto mb-3" th:src="@{/img/redes/YouTube.png}" alt="YouTube del SENA">
                         </a>
                     </div>
                 </div>
