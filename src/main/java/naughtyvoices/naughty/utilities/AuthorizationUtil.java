@@ -28,8 +28,7 @@ public class AuthorizationUtil {
 
         SessionUser user = getLoggedInUser(session);
 
-        return user != null &&
-            role.name().equals(user.role());
+        return user != null && role.name().equals(user.role());
     }
 
 }

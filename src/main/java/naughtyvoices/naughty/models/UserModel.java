@@ -218,7 +218,23 @@ public class UserModel {
         } catch (SQLException | IllegalArgumentException e) {
             e.printStackTrace();
         }
+
         return allUsers;
+    }
+
+
+    // Filtro multicriterio: los criterios vacíos no filtran
+    public static List<UserModel> filtrarUsuarios(Integer id, String document,
+            String email, Boolean active) {
+            String doc = document.trim();
+            String mail = email.trim().toLowerCase();
+
+        return listAllUsers().stream()
+            .filter(u -> id == null || id.equals(u.id))
+            .filter(u -> doc.isEmpty() || (u.document != null && u.document.contains(doc)))
+            .filter(u -> mail.isEmpty() || (u.email != null && u.email.toLowerCase().contains(mail)))
+            .filter(u -> active == null || u.active == active)
+            .toList();
     }
 
 

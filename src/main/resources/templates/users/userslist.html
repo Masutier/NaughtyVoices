@@ -36,40 +36,76 @@
                 </div>
             </div>
 
-            <div class="border rounded overflow-hidden">
+            <form method="get" class="row g-2 align-items-end mb-4" data-bs-theme="dark">
+                <div class="col-12 col-md-2">
+                    <label for="id" class="form-label text-white">ID</label>
+                    <input type="number" id="id" name="id" class="form-control w-100 m-0" th:value="${fId}">
+                </div>
+                <div class="col-12 col-md-2">
+                    <label for="document" class="form-label text-white">Documento</label>
+                    <input type="text" id="document" name="document" class="form-control w-100 m-0" th:value="${fDocument}">
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="email" class="form-label text-white">Correo</label>
+                    <input type="text" id="email" name="email" class="form-control w-100 m-0" th:value="${fEmail}">
+                </div>
+                <div class="col-12 col-md-2">
+                    <label for="active" class="form-label text-white">Actividad</label>
+                    <select id="active" name="active" class="form-select w-100 m-0">
+                        <option value="">Todos</option>
+                        <option value="true" th:selected="${fActive == true}">Activo</option>
+                        <option value="false" th:selected="${fActive == false}">Inactivo</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-3">
+                    <button type="submit" class="btn btn-primary">Filtrar</button>
+                    <a th:href="@{/allUsers}" class="btn btn-outline-light">Limpiar</a>
+                </div>
+            </form>
+
+            <div class="border rounded table-responsive">
                 <table id="tablaExport" class="table table-striped m-0 table-borderless" data-bs-theme="dark">
                     <thead>
                         <tr>
+                            <th>ID</th>
                             <th>Nombre</th>
                             <th>Apellido</th>
                             <th>tipo Doc</th>
                             <th>Documento</th>
                             <th>Celular</th>
+                            <th>Correo</th>
                             <th>language</th>
                             <th>Nivel</th>
                             <th>Role</th>
+                            <th>Estado</th>
                             <th>Editar</th>
                             <th>Eliminar</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr th:each="user : ${allUsers}">
+                            <td th:text="${user.id}"></td>
                             <td th:text="${user.name}"></td>
                             <td th:text="${user.lastname}"></td>
                             <td th:text="${user.tipo_doc}"></td>
                             <td th:text="${user.document}"></td>
                             <td th:text="${user.phone}"></td>
+                            <td th:text="${user.email}"></td>
                             <td th:text="${user.language}"></td>
                             <td th:text="${user.level}"></td>
                             <td th:text="${user.role}"></td>
+                            <td th:text="${user.active} ? 'Activo' : 'Inactivo'"></td>
                             <td>
-                                <a class="btn btn-sm btn-success" th:href="@{/editUser(id=${user.id})}">Editar</a>
+                                <a class="btn btn-sm btn-success" th:if="${isAdmin}" th:href="@{/editUser(id=${user.id})}">Editar</a>
                             </td>
                             <td>
-                                <a class="btn btn-danger btn-sm" 
+                                <a class="btn btn-danger btn-sm" th:if="${isAdmin}"
                                 th:href="@{/deleteUser(id=${user.id})}"
                                 onclick="return confirm('¿Estás seguro de desactivar este usuario?');">Eliminar</a>
                             </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(allUsers)}">
+                            <td colspan="13" class="text-center">No hay usuarios con esos criterios.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -81,9 +117,9 @@
     <div th:replace="~{utils/utils-footer :: footer}"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-        <!-- Libreria para exportar a archivo Excel -->
+    <!-- Libreria para exportar a archivo Excel -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-        <!-- Librerias para exportar a archivo PDF -->
+    <!-- Librerias para exportar a archivo PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
@@ -91,4 +127,3 @@
 
 </body>
 </html>
-

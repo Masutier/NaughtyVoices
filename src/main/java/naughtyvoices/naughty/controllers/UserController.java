@@ -134,18 +134,29 @@ public class UserController {
 
     @GetMapping("/allUsers")
     public String listAllUsers(
+            @RequestParam(required = false) Integer id,
+            @RequestParam(defaultValue = "") String document,
+            @RequestParam(defaultValue = "") String email,
+            @RequestParam(required = false) Boolean active,
             Model model,
             HttpSession session,
             RedirectAttributes redirectAttrs) {
 
-        if (!AuthorizationUtil.hasRole(session, UserRole.ADMIN)) {
+        if (!AuthorizationUtil.hasRole(session, UserRole.ADMIN)
+                && !AuthorizationUtil.hasRole(session, UserRole.TEACHERS)) {
             redirectAttrs.addFlashAttribute(
-                "error", "You are not authorized to access this page"
-            );
+                "error", "You are not authorized to access this page");
             return "redirect:/";
         }
 
-        model.addAttribute("allUsers", UserModel.listAllUsers());
+        model.addAttribute("allUsers",
+                UserModel.filtrarUsuarios(id, document, email, active));
+
+        // Para que el formulario conserve lo que se buscó
+        model.addAttribute("fId", id);
+        model.addAttribute("fDocument", document);
+        model.addAttribute("fEmail", email);
+        model.addAttribute("fActive", active);
 
         return "users/userslist";
     }

@@ -112,6 +112,20 @@ public class EventModel {
     }
 
 
+    public static List<EventModel> filtrarEventos(Integer id, String name,
+            String place, String date) {
+        String n = name.trim().toLowerCase();
+        String p = place.trim().toLowerCase();
+
+        return listAllEvents().stream()
+            .filter(e -> id == null || id.equals(e.id))
+            .filter(e -> n.isEmpty() || (e.event_name != null && e.event_name.toLowerCase().contains(n)))
+            .filter(e -> p.isEmpty() || (e.place_name != null && e.place_name.toLowerCase().contains(p)))
+            .filter(e -> date.isEmpty() || (e.event_datetime != null && e.event_datetime.startsWith(date)))
+            .toList();
+    }
+
+
     public static EventModel getEventById(Integer id) {
         String sql = "{call get_event_by_id(?)}";
 

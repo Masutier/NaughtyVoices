@@ -81,11 +81,24 @@ public class EventsController {
 
     @GetMapping("/events")
     public String listAllEvents(
+            @RequestParam(required = false) Integer id,
+            @RequestParam(defaultValue = "") String name,
+            @RequestParam(defaultValue = "") String place,
+            @RequestParam(defaultValue = "") String date,
             Model model,
-            HttpSession session,
-            RedirectAttributes redirectAttrs) {
+            HttpSession session) {
 
-        model.addAttribute("allEvents", EventModel.listAllEvents());
+        boolean puedeBuscar = AuthorizationUtil.hasRole(session, UserRole.ADMIN)
+                || AuthorizationUtil.hasRole(session, UserRole.TEACHERS);
+
+        model.addAttribute("allEvents", puedeBuscar
+                ? EventModel.filtrarEventos(id, name, place, date)
+                : EventModel.listAllEvents());
+
+        model.addAttribute("fId", id);
+        model.addAttribute("fName", name);
+        model.addAttribute("fPlace", place);
+        model.addAttribute("fDate", date);
 
         return "events/eventsList";
     }

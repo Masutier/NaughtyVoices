@@ -69,6 +69,9 @@
 
             <!-- TEACHERS -->
             <ul th:if="${isTeacher}" class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/allUsers}">All Users</a>
+                </li>
 
                 <li class="nav-item">
                     <a class="nav-link" th:href="@{/confaichat}">Config Chat</a>

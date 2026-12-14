@@ -31,6 +31,29 @@
                     <p class="text-info opacity-75 mb-0 small">Check our future events</p>
                 </div>
             </div>
+            <form th:if="${isAdmin or isTeacher}" method="get" class="row g-2 align-items-end mb-4" data-bs-theme="dark">
+                <div class="col-12 col-md-2">
+                    <label for="id" class="form-label text-white">ID</label>
+                    <input type="number" id="id" name="id" class="form-control w-100 m-0" th:value="${fId}">
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="name" class="form-label text-white">Nombre</label>
+                    <input type="text" id="name" name="name" class="form-control w-100 m-0" th:value="${fName}">
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="place" class="form-label text-white">Lugar</label>
+                    <input type="text" id="place" name="place" class="form-control w-100 m-0" th:value="${fPlace}">
+                </div>
+                <div class="col-12 col-md-2">
+                    <label for="date" class="form-label text-white">Fecha</label>
+                    <input type="date" id="date" name="date" class="form-control w-100 m-0" th:value="${fDate}">
+                </div>
+                <div class="col-12 col-md-2">
+                    <button type="submit" class="btn btn-primary">Filtrar</button>
+                    <a th:href="@{/events}" class="btn btn-outline-light">Limpiar</a>
+                </div>
+            </form>
+            <p th:if="${#lists.isEmpty(allEvents)}">No hay eventos para mostrar.</p>
 
                 <div class="row row-cols-1 md:row-cols-3 g-4">
                     <div class="col-md-4" th:each="item : ${allEvents}">
